@@ -36,6 +36,6 @@ object MyConstants{
     const val PINCODE_BASE_URL="https://api.worldpostallocations.com/v1/"
 
 
-//    const val BASE_URL = "http://43.204.171.66:7109/api/"// main
-    const val BASE_URL = "http://50.18.184.132:7109/api/"// test
+    const val BASE_URL = "http://43.204.171.66:7109/api/"// main
+//    const val BASE_URL = "http://50.18.184.132:7109/api/"// test
 }
