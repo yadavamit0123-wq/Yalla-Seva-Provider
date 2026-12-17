@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/_5sdp">
+
+    <TextView
+        android:id="@+id/textViewResult"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:lines="2"
+        android:paddingVertical="@dimen/_10sdp"
+        android:fontFamily="@font/poppins"
+        android:textSize="@dimen/_12sdp"
+        android:textColor="@color/text_gray" />
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_1sdp"
+        android:paddingVertical="@dimen/_2sdp"
+        android:paddingHorizontal="@dimen/_15sdp"
+        android:background="@color/light_line_divider_color"/>
+    <!-- Add more UI components as needed -->
+
+</LinearLayout>

@@ -1,0 +1,29 @@
+<ripple android:color="@color/color_dark_highlight"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+
+        <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+            <item>
+                <shape android:shape="oval">
+                    <solid android:color="@color/app_blue"/>
+                    <size android:width="@dimen/_20sdp" android:height="@dimen/_20sdp"/>
+                </shape>
+            </item>
+
+            <item android:left="@dimen/_8sdp" android:right="@dimen/_8sdp" android:top="@dimen/_8sdp" android:bottom="@dimen/_8sdp">
+                <vector xmlns:android="http://schemas.android.com/apk/res/android"
+                    android:width="@dimen/_5sdp"
+                    android:height="@dimen/_5sdp"
+                    android:viewportWidth="28"
+                    android:viewportHeight="42">
+                    <path
+                        android:pathData="M3,0L7,0A3,3 0,0 1,10 3L10,39A3,3 0,0 1,7 42L3,42A3,3 0,0 1,0 39L0,3A3,3 0,0 1,3 0z"
+                        android:fillColor="@color/white"/>
+                    <path
+                        android:pathData="M21,0L25,0A3,3 0,0 1,28 3L28,39A3,3 0,0 1,25 42L21,42A3,3 0,0 1,18 39L18,3A3,3 0,0 1,21 0z"
+                        android:fillColor="@color/white"/>
+                </vector>
+
+            </item>
+        </layer-list></item>
+</ripple>

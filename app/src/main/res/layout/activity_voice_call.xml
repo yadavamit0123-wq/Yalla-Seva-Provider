@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/activity_main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.activities.agora.VoiceCallActivity">
+
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_gravity="top"
+            android:orientation="vertical">
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/ivReceiverPic"
+                android:layout_width="@dimen/_80sdp"
+                android:layout_height="@dimen/_80sdp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginVertical="@dimen/_10sdp"
+                android:padding="2dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/img_gray_male"
+                android:visibility="visible"
+                app:shapeAppearance="@style/Circular"
+                app:strokeColor="@color/border_gray"
+                app:strokeWidth="@dimen/_1sdp" />
+
+            <TextView
+                android:id="@+id/tvReceiverName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="@dimen/_16sdp"
+                android:layout_gravity="center_horizontal"
+                android:text="Person Name"/>
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="@dimen/_50sdp"
+                android:layout_height="@dimen/_50sdp"
+                app:cardElevation="0dp"
+                app:cardCornerRadius="@dimen/_10sdp"
+                android:layout_marginVertical="@dimen/_5sdp"
+                >
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/ivGifCalling"
+                    android:layout_width="@dimen/_50sdp"
+                    android:layout_height="@dimen/_50sdp"
+                    app:strokeColor="@color/border_gray"
+                    app:strokeWidth="@dimen/_1sdp"
+                    android:layout_gravity="center_horizontal"
+                    android:src="@drawable/gif_calling"
+                    android:visibility="visible"
+                    app:shapeAppearance="@style/Circular" />
+
+                <TextView
+                    android:id="@+id/tvCallDuration"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="00:00"
+                    android:textColor="@color/text_gray"
+                    android:textSize="@dimen/_12sdp"
+                    android:visibility="gone" />
+            </androidx.cardview.widget.CardView>
+            <TextView
+                android:id="@+id/tvCalling"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="@dimen/_14sdp"
+                android:layout_gravity="center_horizontal"
+                android:text="Calling..."/>
+
+        </LinearLayout>
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:layout_marginBottom="@dimen/_50sdp"
+            >
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/ivSpeaker"
+                android:layout_width="@dimen/_50sdp"
+                android:layout_height="@dimen/_50sdp"
+                android:layout_gravity="center"
+                android:layout_marginVertical="@dimen/_10sdp"
+                android:background="?android:selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:src="@drawable/ic_speaker_off"
+                app:contentPadding="@dimen/_15sdp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/ivCallEnd"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:shapeAppearance="@style/Circular"
+                app:strokeColor="@color/border_gray"
+                app:strokeWidth="@dimen/_1sdp" />
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/ivCallEnd"
+                android:layout_width="@dimen/_50sdp"
+                android:layout_height="@dimen/_50sdp"
+                android:layout_gravity="center"
+                android:background="@color/error_red"
+                android:clickable="true"
+                android:focusable="true"
+                android:layout_marginVertical="@dimen/_10sdp"
+                android:src="@drawable/ic_call_end"
+                app:contentPadding="@dimen/_10sdp"
+                app:shapeAppearance="@style/Circular"
+                app:strokeColor="@color/border_gray"
+                app:strokeWidth="@dimen/_1sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                />
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/ivMic"
+                android:layout_width="@dimen/_50sdp"
+                android:layout_height="@dimen/_50sdp"
+                android:layout_gravity="center"
+                android:background="?android:selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:layout_marginVertical="@dimen/_10sdp"
+                android:src="@drawable/ic_unmute"
+                app:contentPadding="@dimen/_15sdp"
+                app:shapeAppearance="@style/Circular"
+                app:strokeColor="@color/border_gray"
+                app:strokeWidth="@dimen/_1sdp"
+                app:layout_constraintStart_toEndOf="@+id/ivCallEnd"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </FrameLayout>
+</RelativeLayout>

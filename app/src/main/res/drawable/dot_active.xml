@@ -1,0 +1,6 @@
+<!-- res/drawable/dot_active.xml -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <size android:width="@dimen/_10sdp" android:height="@dimen/_5sdp"/>
+    <solid android:color="@color/app_blue" /> <!-- Use your color -->
+    <corners android:radius="@dimen/_50sdp"/>
+</shape>

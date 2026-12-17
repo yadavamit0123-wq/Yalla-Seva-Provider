@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Base.Theme.EzeeNowProvider" parent="Theme.Material3.Light.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <item name="colorPrimary">@color/app_blue</item>
+        <item name="colorPrimaryDark">@color/app_blue</item>
+        <item name="colorAccent">@color/app_blue</item>
+        <item name="android:textColorHighlight">@color/highlight_app_blue</item>
+        <item name="android:statusBarColor">@color/white</item>
+
+        <!-- Set default fontFamily. -->
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="fontFamily">@font/poppins</item>
+
+        <!-- Removes default splash screen. -->
+        <item name="android:windowIsTranslucent">true</item>
+
+        <item name="android:windowLightNavigationBar">true</item>
+
+        <!-- required to contrast the dark buttons -->
+        <item name="android:navigationBarColor">@android:color/white</item>
+
+        <!-- optional -->
+        <item name="android:navigationBarDividerColor">@android:color/white</item>
+
+    </style>
+</resources>

@@ -1,0 +1,30 @@
+package com.yallasevapartner.models_api.auth.edit_profile.res
+
+data class Result(
+    val __v: Int,
+    val _id: String,
+    val aadhar_card: String,
+    val agora_userName: String,
+    val agora_uuid: String,
+    val countryCode: Int,
+    val createdAt: String,
+    val deviceToken: String,
+    val dob: String,
+    val email: String,
+    val first_name: String,
+    val gender: String,
+    val googleId: String,
+    val isActive: Int,
+    val isDeleted: Int,
+    val isEmailVerified: String,
+    val isPhoneNumberVerified: String,
+    val isVisible: Int,
+    val last_name: String,
+    val location: Location,
+    val mobile: Long,
+    val profile_completed: Int,
+    val updatedAt: String,
+    val userId: String,
+    val userImg: String,
+    val userType: Int
+)

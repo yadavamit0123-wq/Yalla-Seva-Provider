@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">Yalla Seva Partner</string>
+    <string name="we_provide_better_service_for_you_with_on_demand_srvice_app">We provide better service for you\n with on demand service app.</string>
+    <string name="terms_of_service">Accept all the <font color="#0d8dcd"><span id="aa">Terms of Use</span></font> &amp; <font color="#0d8dcd">Privacy Policy</font></string>
+    <string name="otp_message">Please enter 6 digits code, which has been sent on your registered mobile number</string>
+    <string name="did_not_get_a_code">Didn\'t received the code? <font color="#0d8dcd"><b><u><span id="aa">Resend code</span></u></b></font></string>
+    <string name="location_search_api_key" translatable="false">AIzaSyBH0YbY6grBnZwLyWpCvyFWNW_e8nzQiKw</string>
+    <string name="please_feel_free">Please feel free to reach out to us, Our support team will be contact you as soon as possible</string>
+
+
+    <!--    <string name="APP_ID">1f62ab05014340f7bf3b173aee36c68e</string>-->
+    <!--    <string name="APP_CERTIFICATE">f5d111e3a8e645e48c52aec8da11f4bd</string>-->
+    <string name="APP_ID">8ad015c88e7b45608fdf03c3c09e032b</string>
+    <string name="APP_CERTIFICATE">4d4a902130f44514b55a514560c6ae79</string>
+    <string name="rupee">₹</string>
+
+    <string name="default_notification_channel_id_call">agora_notification_channel_call</string>
+    <string name="default_notification_channel_id_chat">agora_notification_channel_chat</string>
+    <string name="default_notification_channel_id_simple">agora_notification_channel_simple</string>
+
+    <!--    <string name="app_id">1f62ab05014340f7bf3b173aee36c68e</string>-->
+    <string name="app_id">8ad015c88e7b45608fdf03c3c09e032b</string>
+
+    <string name="referral_code">Referral Code <font color="#c9c9c9"> (Optional)</font></string>
+    <string name="keep_yourself_nactive">Keep Yourself\nActive</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>

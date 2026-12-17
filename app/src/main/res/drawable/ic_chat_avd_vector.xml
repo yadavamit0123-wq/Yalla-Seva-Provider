@@ -1,0 +1,91 @@
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="28dp"
+            android:height="28dp"
+            android:viewportWidth="32"
+            android:viewportHeight="32"
+            xmlns:android="http://schemas.android.com/apk/res/android">
+
+            <!-- First path with trimPathEnd animation -->
+            <path
+                android:pathData="M12,14L12,14"
+                android:strokeLineJoin="round"
+                android:strokeWidth="2"
+                android:fillColor="#00000000"
+                android:strokeColor="#000000"
+                android:strokeLineCap="round">
+                <aapt:attr name="android:animation">
+                    <objectAnimator
+                        android:propertyName="trimPathEnd"
+                        android:duration="600"
+                        android:valueFrom="0"
+                        android:valueTo="1"
+                        android:valueType="floatType"
+                        android:interpolator="@android:anim/linear_interpolator"/>
+                </aapt:attr>
+            </path>
+
+            <!-- Second path with trimPathEnd animation -->
+            <path
+                android:pathData="M16,14L16,14"
+                android:strokeLineJoin="round"
+                android:strokeWidth="2"
+                android:fillColor="#00000000"
+                android:strokeColor="#000000"
+                android:strokeLineCap="round">
+                <aapt:attr name="android:animation">
+                    <objectAnimator
+                        android:propertyName="trimPathEnd"
+                        android:duration="600"
+                        android:valueFrom="0"
+                        android:valueTo="1"
+                        android:valueType="floatType"
+                        android:interpolator="@android:anim/linear_interpolator"/>
+                </aapt:attr>
+            </path>
+
+            <!-- Third path with trimPathEnd animation -->
+            <path
+                android:pathData="M20,14L20,14"
+                android:strokeLineJoin="round"
+                android:strokeWidth="2"
+                android:fillColor="#00000000"
+                android:strokeColor="#000000"
+                android:strokeLineCap="round">
+                <aapt:attr name="android:animation">
+                    <objectAnimator
+                        android:propertyName="trimPathEnd"
+                        android:duration="600"
+                        android:valueFrom="0"
+                        android:valueTo="1"
+                        android:valueType="floatType"
+                        android:interpolator="@android:anim/linear_interpolator"/>
+                </aapt:attr>
+            </path>
+
+            <!-- Fourth path with trimPathEnd animation -->
+            <path
+                android:pathData="M11,4c-4.4,0 -8,3.6 -8,8v12v5l0,0c3.7,-3.2 8.4,-5 13.3,-5H21c4.4,0 8,-3.6 8,-8v-4c0,-4.4 -3.6,-8 -8,-8H11z"
+                android:strokeLineJoin="round"
+                android:strokeWidth="2"
+                android:fillColor="#00000000"
+                android:strokeColor="#000000"
+                android:strokeLineCap="round">
+                <aapt:attr name="android:animation">
+                    <objectAnimator
+                        android:propertyName="trimPathEnd"
+                        android:duration="600"
+                        android:valueFrom="0"
+                        android:valueTo="1"
+                        android:valueType="floatType"
+                        android:interpolator="@android:anim/linear_interpolator"/>
+                </aapt:attr>
+            </path>
+
+        </vector>
+    </aapt:attr>
+
+</animated-vector>

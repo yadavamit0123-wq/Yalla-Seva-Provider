@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/white"
+    android:orientation="vertical"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <LinearLayout
+        android:id="@+id/llChatItem"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingVertical="@dimen/_5sdp"
+        android:paddingHorizontal="@dimen/_10sdp"
+        android:orientation="horizontal"
+        android:clickable="true"
+        android:focusable="true"
+        android:background="?android:selectableItemBackground"
+        android:weightSum="12">
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/ivProfilePic"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/_5sdp"
+            android:layout_weight="4.5"
+            android:adjustViewBounds="true"
+            android:padding="@dimen/_2sdp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/img_gray"
+            app:shapeAppearance="@style/Circular"
+            app:strokeColor="@color/light_line_divider_color"
+            app:strokeWidth="@dimen/_1sdp" />
+        <LinearLayout
+            android:layout_marginVertical="@dimen/_5sdp"
+            android:layout_weight="2.7"
+            android:paddingHorizontal="@dimen/_5sdp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            >
+            <TextView
+                android:id="@+id/tvName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Aaditya Kumar Verma"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_14sdp"
+                android:fontFamily="@font/poppins"
+                android:textStyle="normal"
+                />
+
+            <TextView
+                android:id="@+id/tvBio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="I think we could work something out, yeah"
+                android:textColor="@color/text_gray"
+                android:textSize="@dimen/_12sdp"
+                android:fontFamily="@font/poppins"
+                android:textStyle="normal"
+                />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/tvTime"
+            android:layout_weight="4.8"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:layout_marginVertical="@dimen/_5sdp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="04:00 PM"
+            android:maxLength="8"
+            android:gravity="center_horizontal"
+            android:textColor="@color/text_gray"
+            android:textSize="@dimen/_10sdp"
+            android:fontFamily="@font/poppins"
+            android:textStyle="normal"
+            />
+    </LinearLayout>
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_1sdp"
+        android:layout_marginHorizontal="@dimen/_15sdp"
+        android:background="@color/light_line_divider_color"/>
+</LinearLayout>

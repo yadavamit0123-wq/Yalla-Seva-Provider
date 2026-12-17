@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
+
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.MANAGE_OWN_CALLS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_PHONE_CALL" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.CAPTURE_AUDIO_OUTPUT" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CAPTURE_VOICE_COMMUNICATION_OUTPUT" />
+    <uses-permission android:name="android.permission.CAPTURE_TUNER_AUDIO_INPUT" />
+    <uses-permission android:name="android.permission.CAPTURE_MEDIA_OUTPUTCAPTURE_MEDIA_OUTPUT" />
+    <uses-permission android:name="android.permission.CAPTURE_AUDIO_HOTWORD" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission
+        android:name="com.google.android.gms.permission.AD_ID"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.ACCESS_ADSERVICES_AD_ID"
+        tools:node="remove" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:testOnly="false"
+        android:theme="@style/Theme.EzeeNowProvider"
+        android:usesCleartextTraffic="true"
+        tools:targetApi="31">
+        <activity
+            android:name=".ui.activities.subscription.OfferDetailsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.subscription.SubscriptionOffersActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.login_flow.ThanksActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.about_app.TutorialActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.agora.VoiceCallActivity"
+            android:exported="false"
+            android:showOnLockScreen="true"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true" />
+        <activity
+            android:name=".ui.activities.BookingDetailAcceptedActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.BookingPinActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.about_app.EnableLocationActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.MyEarningActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.WalletActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.BookingDetailCanceledActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.BookingDetailCompletedActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.BookingDetailNewActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.agora.ChatActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.about_app.HelpSupportActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.about_app.AboutUsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.EditProfileActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.NotificationActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.about_app.PrivacyPolicyActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.about_app.TermsConditionsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.SetProfileActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.OtpActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.LoginActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.HomeActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.about_app.SplashScreenActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_path" />
+        </provider>
+
+        <service
+            android:name=".utils.MyFirebaseMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_launcher_background" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/app_blue" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="@string/default_notification_channel_id_simple" />
+
+        <service
+            android:name=".utils.CallService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="phoneCall|microphone" />
+
+        <receiver android:name=".utils.CallBroadcastReceiver" />
+        <receiver android:name=".utils.YourAcceptReceiver" />
+        <receiver android:name=".utils.YourRejectReceiver" />
+    </application>
+
+</manifest>

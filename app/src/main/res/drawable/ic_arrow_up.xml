@@ -1,0 +1,15 @@
+<rotate android:fromDegrees="180"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+    <vector
+        android:width="@dimen/_15sdp"
+        android:height="@dimen/_15sdp"
+        android:viewportWidth="24"
+        android:viewportHeight="24">
+        <path
+            android:pathData="M21,8.5l-9,9l-9,-9"
+            android:strokeWidth="2"
+            android:fillColor="#00000000"
+            android:strokeColor="@color/app_blue"/>
+    </vector>
+
+</rotate>

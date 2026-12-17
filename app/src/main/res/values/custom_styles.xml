@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Circular">
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="RoundedSquare10">
+        <item name="cornerSize">10%</item>
+    </style>
+    <style name="RoundedSquare20">
+        <item name="cornerSize">20%</item>
+    </style>
+    <style name="RoundedSquare30">
+        <item name="cornerSize">30%</item>
+    </style>
+
+    <style name="RoundedSquare40">
+        <item name="cornerSize">40%</item>
+    </style>
+    <style name="RoundedSquare50">
+        <item name="cornerSize">50%</item>
+    </style>
+
+
+
+    <style name="RoundedSquare7sdp">
+        <item name="cornerSize">@dimen/_7sdp</item>
+    </style>
+    <style name="RoundedSquare10sdp">
+        <item name="cornerSize">@dimen/_10sdp</item>
+    </style>
+    <style name="RoundedSquare20sdp">
+        <item name="cornerSize">@dimen/_20sdp</item>
+    </style>
+    <style name="RoundedSquare30sdp">
+        <item name="cornerSize">@dimen/_30sdp</item>
+    </style>
+    <style name="RoundedSquare40sdp">
+        <item name="cornerSize">@dimen/_40sdp</item>
+    </style>
+    <style name="RoundedSquare50sdp">
+        <item name="cornerSize">@dimen/_50sdp</item>
+    </style>
+
+</resources>

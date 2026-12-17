@@ -1,0 +1,23 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.EzeeNowProvider" parent="Theme.Material3.Light.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <item name="colorPrimary">@color/app_blue</item>
+        <item name="colorPrimaryDark">@color/app_blue</item>
+        <item name="colorAccent">@color/app_blue</item>
+        <item name="android:textColorHighlight">@color/highlight_app_blue</item>
+        <item name="android:statusBarColor">@color/white</item>
+
+        <!-- Set default fontFamily. -->
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="fontFamily">@font/poppins</item>
+
+        <!-- Removes default splash screen. -->
+        <item name="android:windowIsTranslucent">true</item>
+
+
+
+    </style>
+
+    <style name="Theme.EzeeNowProvider" parent="Base.Theme.EzeeNowProvider" />
+</resources>

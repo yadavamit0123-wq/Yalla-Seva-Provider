@@ -1,0 +1,31 @@
+package com.yallasevapartner.models_api.auth.profile.res
+
+data class ProfileResData(
+    val _id: String,
+    val aadhar_card: String,
+    val countryCode: Int,
+    val deviceToken: String,
+    val dob: String,
+    val email: String,
+    val first_name: String,
+    val gender: String,
+    val googleId: String,
+    val isActive: Int,
+    val isVisible: Int,
+    val isDeleted: Int,
+    val last_name: String,
+    val location: Location,
+    val mobile: String,
+    val proffesion_detail: ProffesionDetail,
+    val profile_completed: Int,
+    val provider_reviews: ArrayList<ProviderReview>,
+    val review_count: ArrayList<ReviewCount>,
+    val haveSubscription: Int,
+    val free_plan_used: Int,
+    val expired_at: String,
+    val my_subscription: MySubscription,
+    val total_review: Int,
+    val userId: String,
+    val userImg: String,
+    val userType: Int
+)
