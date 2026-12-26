@@ -247,8 +247,9 @@ class HomeActivity : BaseActivity() {
 
                         if (providerSubscriptionEnabled == false) {
                             supportFragmentManager.fragments.toList().forEach { fragment ->
-                                if (fragment is SubscriptionDialogFragment || fragment is PlanExpiredDialogFragment) {
-                                    fragment.dismissAllowingStateLoss()
+                                when (fragment) {
+                                    is SubscriptionDialogFragment -> fragment.dismissAllowingStateLoss()
+                                    is PlanExpiredDialogFragment -> fragment.dismissAllowingStateLoss()
                                 }
                             }
                             binding.switchActive.setOnClickListener {
