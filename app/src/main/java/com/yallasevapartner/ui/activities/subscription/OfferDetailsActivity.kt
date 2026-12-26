@@ -18,6 +18,7 @@ import com.yallasevapartner.models_api.subscription.buy.req.SubscriptionBuyReq
 import com.yallasevapartner.ui.activities.BaseActivity
 import com.yallasevapartner.utils.MyConstants.RAZORPAY_KEY_ID
 import com.yallasevapartner.utils.SharedPreferencesHelper
+import com.yallasevapartner.view_models.api_helpers.LoginApiHelper
 import com.yallasevapartner.view_models.api_helpers.SubscriptionApiHelper
 import org.json.JSONException
 import org.json.JSONObject
@@ -40,6 +41,20 @@ class OfferDetailsActivity : BaseActivity(), PaymentResultWithDataListener {
 
     var freePlanUsed=1
     var planExpiredInDays=0L
+
+    override fun onResume() {
+        super.onResume()
+        if (token.isNotEmpty()) {
+            LoginApiHelper.profileApiCall(this, "" + token) { profileRes ->
+                if (isFinishing) return@profileApiCall
+                if (profileRes?.status_code == 1 && profileRes.data?.providerSubscriptionEnabled == false) {
+                    finish()
+                } else {
+                    subscriptionOfferDetailsApi()
+                }
+            }
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -72,9 +87,6 @@ class OfferDetailsActivity : BaseActivity(), PaymentResultWithDataListener {
                 finish()
             }
         }
-
-        subscriptionOfferDetailsApi()
-
 
     }
 
@@ -261,9 +273,16 @@ class OfferDetailsActivity : BaseActivity(), PaymentResultWithDataListener {
                 binding.clLoader.visibility= View.GONE
             }
             else{
-                Toast.makeText(this@OfferDetailsActivity, "Please try again later!", Toast.LENGTH_SHORT).show()
-                binding.lpbLoader.visibility= View.GONE
-                binding.clLoader.visibility= View.GONE
+                LoginApiHelper.profileApiCall(this@OfferDetailsActivity, "" + token) { profileRes ->
+                    if (isFinishing) return@profileApiCall
+                    if (profileRes?.status_code == 1 && profileRes.data?.providerSubscriptionEnabled == false) {
+                        finish()
+                    } else {
+                        Toast.makeText(this@OfferDetailsActivity, "Please try again later!", Toast.LENGTH_SHORT).show()
+                        binding.lpbLoader.visibility= View.GONE
+                        binding.clLoader.visibility= View.GONE
+                    }
+                }
             }
         }
 

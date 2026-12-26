@@ -23,6 +23,7 @@ import com.yallasevapartner.adapters.PremiumOffersAdapter
 import com.yallasevapartner.databinding.FragmentSubscriptionDialogBinding
 import com.yallasevapartner.models_api.subscription.offers.res.Offer
 import com.yallasevapartner.utils.SharedPreferencesHelper
+import com.yallasevapartner.view_models.api_helpers.LoginApiHelper
 import com.yallasevapartner.view_models.api_helpers.SubscriptionApiHelper
 
 class SubscriptionDialogFragment(val onDismissDialog: ()-> Unit, onShow: () -> Unit) : DialogFragment(),
@@ -66,9 +67,16 @@ class SubscriptionDialogFragment(val onDismissDialog: ()-> Unit, onShow: () -> U
 
         Log.d("MyTAG38474893", "onCreateView: $name, $phoneNumber, $email")
 
-        mySubscriptionDetailsApi()
-        subscriptionOffersApi()
         setupRecyclerView()
+        LoginApiHelper.profileApiCall(requireContext(), "" + token) { profileRes ->
+            if (!isAdded) return@profileApiCall
+            if (profileRes?.status_code == 1 && profileRes.data?.providerSubscriptionEnabled == false) {
+                dismissAllowingStateLoss()
+            } else {
+                mySubscriptionDetailsApi()
+                subscriptionOffersApi()
+            }
+        }
 
         binding.ivBackBtn.apply {
             background=createRippleDrawable(requireContext(),this, ContextCompat.getDrawable(
@@ -117,8 +125,13 @@ class SubscriptionDialogFragment(val onDismissDialog: ()-> Unit, onShow: () -> U
                 Log.d("MyTAG", "subscriptionOffersApiCall: ${subscriptionOffersRes?.message}")
 
                 val subscriptionOffers= subscriptionOffersRes?.data
+                val firstOffer = subscriptionOffers?.result?.firstOrNull()
+                if (firstOffer == null) {
+                    if (isAdded) dismissAllowingStateLoss()
+                    return@subscriptionOffersApiCall
+                }
 
-                offerId=subscriptionOffers?.result?.get(0)?._id.toString()
+                offerId=firstOffer._id.toString()
                 (binding.rvPremiumOffers.adapter as?
                         PremiumOffersAdapter)?.apply {
                     clearAll()
@@ -130,7 +143,7 @@ class SubscriptionDialogFragment(val onDismissDialog: ()-> Unit, onShow: () -> U
                 binding.clLoader.visibility= View.GONE
             }
             else{
-                dismiss()
+                if (isAdded) dismissAllowingStateLoss()
             }
         }
 

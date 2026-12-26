@@ -407,6 +407,17 @@
 
             </LinearLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
+        <TextView
+            android:id="@+id/tvDocumentUploadNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/_15sdp"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:layout_marginBottom="@dimen/_4sdp"
+            android:fontFamily="@font/poppins"
+            android:text="Provider can upload Aadhar Card, Pan Card And Address Proof."
+            android:textColor="@color/text_gray"
+            android:textSize="@dimen/_10sdp" />
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="@dimen/_120sdp"

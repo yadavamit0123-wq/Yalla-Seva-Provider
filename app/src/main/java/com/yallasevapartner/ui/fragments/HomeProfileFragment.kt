@@ -280,7 +280,7 @@ class HomeProfileFragment : BaseFragment() {
 
 
         LoginApiHelper.profileApiCall(requireContext(),""+token){ profileRes->
-            if(isAdded && context!=null && profileRes!=null){
+            if(isAdded && context!=null && profileRes!=null && profileRes.status_code==1){
                 val profileData=profileRes.data
                 Log.d("MyTAG", "Edit profileApiCall: ${profileRes?.message}")
                 binding.apply {
@@ -321,6 +321,7 @@ class HomeProfileFragment : BaseFragment() {
                                 subscriptionType=1
                             }
                         }
+                        binding.llSubscription.visibility = if (providerSubscriptionEnabled == false) View.GONE else View.VISIBLE
                     }
 
                 }

@@ -21,6 +21,7 @@ import com.yallasevapartner.models_api.subscription.offers.res.Offer
 import com.yallasevapartner.ui.activities.BaseActivity
 import com.yallasevapartner.utils.MyConstants.RAZORPAY_KEY_ID
 import com.yallasevapartner.utils.SharedPreferencesHelper
+import com.yallasevapartner.view_models.api_helpers.LoginApiHelper
 import com.yallasevapartner.view_models.api_helpers.SubscriptionApiHelper
 import org.json.JSONException
 import org.json.JSONObject
@@ -47,9 +48,23 @@ class SubscriptionOffersActivity : BaseActivity(), PremiumOffersAdapter.OfferSel
 
     override fun onResume() {
         super.onResume()
-        if(sharedPreferencesHelper.getString("KeyRefreshSubscriptionPage","")=="Refresh"){
-            sharedPreferencesHelper.putString("KeyRefreshSubscriptionPage","NotRefresh")
-            refreshPage()
+        if (::sharedPreferencesHelper.isInitialized) {
+            if(sharedPreferencesHelper.getString("KeyRefreshSubscriptionPage","")=="Refresh"){
+                sharedPreferencesHelper.putString("KeyRefreshSubscriptionPage","NotRefresh")
+            }
+            loadPlansIfSubscriptionEnabled()
+        }
+    }
+
+    private fun loadPlansIfSubscriptionEnabled() {
+        LoginApiHelper.profileApiCall(this, "" + token) { profileRes ->
+            if (isFinishing) return@profileApiCall
+            if (profileRes?.status_code == 1 && profileRes.data?.providerSubscriptionEnabled == false) {
+                finish()
+            } else {
+                mySubscriptionDetailsApi()
+                subscriptionOffersApi()
+            }
         }
     }
 
@@ -77,8 +92,6 @@ class SubscriptionOffersActivity : BaseActivity(), PremiumOffersAdapter.OfferSel
         changeBtnUi(price)
 
         Log.d("MyTAG377389", "name: $name, phoneNumber: $phoneNumber, email: $email")
-        mySubscriptionDetailsApi()
-        subscriptionOffersApi()
 
 
         setupRecyclerView()
@@ -150,8 +163,13 @@ class SubscriptionOffersActivity : BaseActivity(), PremiumOffersAdapter.OfferSel
                 Log.d("MyTAG", "subscriptionOffersApiCall: ${subscriptionOffersRes?.message}")
 
                 val subscriptionOffers= subscriptionOffersRes?.data
+                val firstOffer = subscriptionOffers?.result?.firstOrNull()
+                if (firstOffer == null) {
+                    finish()
+                    return@subscriptionOffersApiCall
+                }
 
-                offerId=subscriptionOffers?.result?.get(0)?._id.toString()
+                offerId=firstOffer._id.toString()
 //                freePlanUsed= subscriptionOffers?.free_plan_used!!
 
 
@@ -356,10 +374,17 @@ class SubscriptionOffersActivity : BaseActivity(), PremiumOffersAdapter.OfferSel
                 binding.clLoader.visibility= View.GONE
             }
             else{
-                Toast.makeText(this@SubscriptionOffersActivity, "Please try again later!", Toast.LENGTH_SHORT).show()
-                refreshPage()
-                binding.lpbLoader.visibility= View.GONE
-                binding.clLoader.visibility= View.GONE
+                LoginApiHelper.profileApiCall(this@SubscriptionOffersActivity, "" + token) { profileRes ->
+                    if (isFinishing) return@profileApiCall
+                    if (profileRes?.status_code == 1 && profileRes.data?.providerSubscriptionEnabled == false) {
+                        finish()
+                    } else {
+                        Toast.makeText(this@SubscriptionOffersActivity, "Please try again later!", Toast.LENGTH_SHORT).show()
+                        refreshPage()
+                        binding.lpbLoader.visibility= View.GONE
+                        binding.clLoader.visibility= View.GONE
+                    }
+                }
             }
         }
 

@@ -18,6 +18,18 @@ import retrofit2.Callback
 import retrofit2.Response
 
 object SubscriptionApiHelper {
+
+    private fun readErrorMessage(errorBody: String?, fallback: String): String {
+        return try {
+            Gson().fromJson(errorBody, ErrorRes::class.java)?.message ?: fallback
+        } catch (e: Exception) {
+            fallback
+        }
+    }
+
+    private fun isSubscriptionDisabled(message: String?): Boolean {
+        return message?.trim()?.equals("Subscription is disabled", ignoreCase = true) == true
+    }
     
 
     fun subscriptionOffersApiCall(
@@ -51,15 +63,9 @@ object SubscriptionApiHelper {
 
                 } else {
 
-                    val errorBody = response.errorBody()?.string()
-                    try {
-                        val errorResponse = Gson().fromJson(errorBody, ErrorRes::class.java)
-                        val errorMessage = errorResponse.message
-                        Log.d("MyTAG12345", "ApiCall: $errorMessage")
-                        Toast.makeText(context, ""+errorMessage, Toast.LENGTH_SHORT).show()
-                    } catch (e: Exception) {
-                        val errorMessage = response.message()
-                        Log.d("MyTAG12345", "ApiCall: $errorMessage")
+                    val errorMessage = readErrorMessage(response.errorBody()?.string(), response.message())
+                    Log.d("MyTAG12345", "ApiCall: $errorMessage")
+                    if (!isSubscriptionDisabled(errorMessage)) {
                         Toast.makeText(context, ""+errorMessage, Toast.LENGTH_SHORT).show()
                     }
                     callback(receivedData)
@@ -106,15 +112,9 @@ object SubscriptionApiHelper {
 
                 } else {
 
-                    val errorBody = response.errorBody()?.string()
-                    try {
-                        val errorResponse = Gson().fromJson(errorBody, ErrorRes::class.java)
-                        val errorMessage = errorResponse.message
-                        Log.d("MyTAG12345", "ApiCall: $errorMessage")
-                        Toast.makeText(context, ""+errorMessage, Toast.LENGTH_SHORT).show()
-                    } catch (e: Exception) {
-                        val errorMessage = response.message()
-                        Log.d("MyTAG12345", "ApiCall: $errorMessage")
+                    val errorMessage = readErrorMessage(response.errorBody()?.string(), response.message())
+                    Log.d("MyTAG12345", "ApiCall: $errorMessage")
+                    if (!isSubscriptionDisabled(errorMessage)) {
                         Toast.makeText(context, ""+errorMessage, Toast.LENGTH_SHORT).show()
                     }
                     callback(receivedData)
@@ -159,15 +159,9 @@ object SubscriptionApiHelper {
 
                 } else {
 
-                    val errorBody = response.errorBody()?.string()
-                    try {
-                        val errorResponse = Gson().fromJson(errorBody, ErrorRes::class.java)
-                        val errorMessage = errorResponse.message
-                        Log.d("MyTAG12345", "ApiCall: $errorMessage")
-                        Toast.makeText(context, "Subscription Failed, $errorMessage", Toast.LENGTH_SHORT).show()
-                    } catch (e: Exception) {
-                        val errorMessage = response.message()
-                        Log.d("MyTAG12345", "ApiCall: $errorMessage")
+                    val errorMessage = readErrorMessage(response.errorBody()?.string(), response.message())
+                    Log.d("MyTAG12345", "ApiCall: $errorMessage")
+                    if (!isSubscriptionDisabled(errorMessage)) {
                         Toast.makeText(context, "Subscription Failed, $errorMessage", Toast.LENGTH_SHORT).show()
                     }
                     callback(receivedData)

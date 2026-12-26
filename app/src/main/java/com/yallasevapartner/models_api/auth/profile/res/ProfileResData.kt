@@ -27,5 +27,6 @@ data class ProfileResData(
     val total_review: Int,
     val userId: String,
     val userImg: String,
-    val userType: Int
+    val userType: Int,
+    val providerSubscriptionEnabled: Boolean? = null
 )

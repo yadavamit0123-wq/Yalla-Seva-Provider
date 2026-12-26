@@ -202,7 +202,7 @@ class HomeActivity : BaseActivity() {
         token=sharedPreferencesHelper.getString("KeyToken","")
 
         LoginApiHelper.profileApiCall(this,""+token){ profileRes->
-            if(profileRes!=null){
+            if(profileRes!=null && profileRes.status_code==1){
                 val profileData=profileRes.data
                 Log.d("MyTAG", "Edit profileApiCall: ${profileRes?.message}")
                 binding.apply {
@@ -245,6 +245,24 @@ class HomeActivity : BaseActivity() {
 
 
 
+                        if (providerSubscriptionEnabled == false) {
+                            supportFragmentManager.fragments.toList().forEach { fragment ->
+                                if (fragment is SubscriptionDialogFragment || fragment is PlanExpiredDialogFragment) {
+                                    fragment.dismissAllowingStateLoss()
+                                }
+                            }
+                            binding.switchActive.setOnClickListener {
+                                if (!NetworkUtils.isInternetAvailable(this@HomeActivity)) {
+                                    NetworkUtils.askToEnableInternet(this@HomeActivity)
+                                } else {
+                                    if (binding.switchActive.isChecked) {
+                                        updateVisibilityApiCall(1, true)
+                                    } else {
+                                        updateVisibilityApiCall(0, false)
+                                    }
+                                }
+                            }
+                        } else {
                         val lastDialogTime = sharedPreferencesHelper.getLong("KeyLastOfferVisibleTime", 0L)
 
                         // Get the current time in milliseconds
@@ -343,6 +361,8 @@ class HomeActivity : BaseActivity() {
                                 }
 
                             }
+
+                        }
 
                         }
 
